@@ -1,0 +1,621 @@
+* {
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+}
+
+/* 화면 줌 & 도장 흔들림 스테이지 */
+.shake-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  transform-origin: 55% 40%;
+  transform: translate3d(var(--shake-x, 0px), var(--shake-y, 0px), 0)
+    scale(var(--zoom, 1));
+  will-change: transform;
+}
+
+/* =========================================
+   -13도 기울어진 끊김 없는 무한 루프 배경
+   ========================================= */
+.bg-wrapper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 150vw;
+  height: 150vh;
+  transform: translate(-50%, -50%) rotate(-13deg);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-track {
+  display: flex;
+  width: 300vw;
+  height: 100%;
+  animation: scrollBgLeft 60s linear infinite;
+}
+
+.bg-tile {
+  flex-shrink: 0;
+  width: 150vw;
+  height: 100%;
+  background-image: url("../assets/background.png");
+  background-repeat: repeat;
+  background-size: 150vw auto;
+}
+
+@keyframes scrollBgLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-150vw, 0, 0);
+  }
+}
+
+/* =========================================
+   패럴랙스 래퍼
+   ========================================= */
+.parallax-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* =========================================
+   기존 요소 배치
+   ========================================= */
+.background_frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 16px solid #ea509a;
+  width: 95vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  z-index: 5;
+  top: -7%;
+  left: 60%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 80vw;
+  height: auto;
+  pointer-events: none;
+}
+
+.date {
+  position: absolute;
+  z-index: 11;
+  top: 71%;
+  left: 49%;
+  transform: translateX(-50%) translateY(var(--date-ty, 0vh));
+  width: 100vw;
+  height: auto;
+  pointer-events: none;
+}
+
+.date.exit-down {
+  transition: transform 2.5s cubic-bezier(0.32, 0, 0.67, 0.25);
+  --date-ty: 115vh;
+}
+
+.pink_box_left,
+.pink_box_right {
+  position: absolute;
+  top: 0;
+  height: 100vh;
+  width: 3vw;
+  background-color: #ea509a;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pink_box_left {
+  left: 0;
+}
+
+.pink_box_right {
+  right: 0;
+}
+
+/* =========================================
+   양쪽 세로 메타 이미지
+   ========================================= */
+.meta_left {
+  position: absolute;
+  z-index: 1;
+  top: 46.5%;
+  left: 3.3%;
+  transform: translateX(-50%) rotate(180deg) scaleX(-1);
+  width: 0.9vw;
+  height: auto;
+  pointer-events: none;
+}
+
+.meta_right {
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  left: 96.7%;
+  transform: translateX(-50%);
+  width: 1vw;
+  height: auto;
+  pointer-events: none;
+}
+
+/* =========================================
+   티켓 & 그림자 & 스탬프
+   ========================================= */
+.ticket_left {
+  position: absolute;
+  z-index: 6;
+  top: 17%;
+  left: 42%;
+  width: 30vw;
+  height: auto;
+  transform: translateX(-50%) translate(var(--tx, 0vw), var(--ty, 0vh));
+}
+
+.ticket_right_box {
+  position: absolute;
+  z-index: 6;
+  top: 14%;
+  left: 64%;
+  width: 14.7vw;
+  pointer-events: auto;
+  transform-origin: 0% 100%;
+  transform: translateX(-50%) translate(var(--tx, 0vw), var(--ty, 0vh))
+    rotate(var(--rot, 0deg));
+}
+
+.ticket_right {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.stamp {
+  position: absolute;
+  top: 60%;
+  left: 7%;
+  width: 62%;
+  height: auto;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-55px) scale(1.75) rotate(30deg);
+}
+
+.stamp.stamped {
+  opacity: 1;
+  transform: translateY(0px) scale(1) rotate(0deg);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1.35, 0.36, 1),
+    opacity 0.12s ease-out;
+}
+
+.tearplease {
+  position: absolute;
+  z-index: 7;
+  top: 25%;
+  left: 59.2%;
+  transform: translateX(-50%);
+  width: 16vw;
+  height: auto;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ticket_left_back {
+  position: absolute;
+  z-index: 2;
+  top: 20%;
+  left: 43%;
+  width: 27vw;
+  height: auto;
+  transform: translateX(-50%) translate(var(--tx, 0vw), var(--ty, 0vh));
+}
+
+.ticket_right_back {
+  position: absolute;
+  z-index: 2;
+  top: 20.6%;
+  left: 64%;
+  width: 15vw;
+  height: auto;
+  transform-origin: 0% 100%;
+  transform: translateX(-50%) translate(var(--tx, 0vw), var(--ty, 0vh))
+    rotate(var(--rot, 0deg));
+}
+
+.ticket-aligning {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ticket-exit-down {
+  transition: transform 2.5s cubic-bezier(0.32, 0, 0.67, 0.25) !important;
+  --ty: 115vh !important;
+}
+
+/* =========================================
+   종이꽃가루 연출
+   ========================================= */
+.confetti-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  border-radius: 1px;
+  will-change: transform, opacity;
+}
+
+/* =========================================
+   스티커 및 커스텀 포인터
+   ========================================= */
+.star_p {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 8.5%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 15vw;
+  height: auto;
+}
+
+.star_b {
+  position: absolute;
+  z-index: 1;
+  top: 56%;
+  left: 92.5%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 15vw;
+  height: auto;
+}
+
+.flower_y {
+  position: absolute;
+  z-index: 10;
+  top: 60%;
+  left: 92.5%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 10vw;
+  height: auto;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: auto;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-20%, -15%);
+  display: none;
+}
+
+.gradation {
+  position: absolute;
+  z-index: 0;
+  top: 17%;
+  left: 42%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: auto;
+}
+
+/* =========================================
+   3D 안내서(브로슈어) & 책 사이즈 정렬 종이 넘김
+   ========================================= */
+.book-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  perspective: 2600px;
+}
+
+/* 상단 Seoul Artist Fair 타이틀을 가리지 않도록 아래로 내리고 우측 UI 공간 확보 */
+.book-stage {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: min(61vw, 104vh);
+  aspect-ratio: 16 / 9;
+  transform: translate3d(var(--book-tx, -75%), var(--book-ty, 115vh), 0);
+  transform-style: preserve-3d;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.book-stage.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.book-stage.smooth-stage {
+  transition:
+    transform 1.15s cubic-bezier(0.25, 0.85, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+/* 오른쪽 바닥 면 (Page 4) */
+.book-base-right {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  z-index: 1;
+  transform: translateZ(0px);
+  background-image: url("../assets/page34.png");
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+  background-repeat: no-repeat;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 18px 38px rgba(130, 26, 82, 0.25);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 회전하는 개별 종이 장(Leaf) - 책등(left: 50%) 기준 회전 */
+.book-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sheet-cover {
+  z-index: 10;
+  transform: translateZ(20px) rotateY(0deg);
+}
+
+.sheet-inner {
+  z-index: 5;
+  transform: translateZ(0px) rotateY(0deg);
+}
+
+.book-sheet.smooth-turn {
+  transition: transform 1s cubic-bezier(0.25, 0.85, 0.3, 1);
+}
+
+/* 종이 앞면 / 뒷면 공통 */
+.sheet-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sheet-front {
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 18px 38px rgba(130, 26, 82, 0.22);
+}
+
+.sheet-back {
+  transform: rotateY(180deg);
+  border-radius: 12px 0 0 12px;
+  box-shadow: -8px 18px 38px rgba(130, 26, 82, 0.22);
+}
+
+/* 각 페이지 이미지 매핑 */
+.cover-front {
+  background-image: url("../assets/cover.png");
+  background-size: 100.6% 100.6%;
+  background-position: 50% 50%;
+}
+
+.page-1 {
+  background-image: url("../assets/page12.png");
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+}
+
+.page-2 {
+  background-image: url("../assets/page12.png");
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+}
+
+.page-3 {
+  background-image: url("../assets/page34.png");
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+}
+
+/* 종이 휘어짐 입체 명암 레이어 */
+.page-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(95, 20, 60, calc(var(--fold-shadow, 0) * 0.36)) 0%,
+    rgba(255, 255, 255, calc(var(--fold-light, 0) * 0.28)) 35%,
+    rgba(95, 20, 60, calc(var(--fold-shadow, 0) * 0.26)) 100%
+  );
+}
+
+/* 모서리 넘김 힌트 */
+.page-curl-hint {
+  position: absolute;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+
+.right-hint {
+  right: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgba(234, 80, 154, 0.16) 50%,
+    rgba(255, 255, 255, 0.85) 68%,
+    rgba(234, 80, 154, 0.25) 100%
+  );
+  border-top-left-radius: 12px;
+  transform-origin: bottom right;
+}
+
+.left-hint {
+  left: 0;
+  background: linear-gradient(
+    225deg,
+    transparent 48%,
+    rgba(234, 80, 154, 0.16) 50%,
+    rgba(255, 255, 255, 0.85) 68%,
+    rgba(234, 80, 154, 0.25) 100%
+  );
+  border-top-right-radius: 12px;
+  transform-origin: bottom left;
+}
+
+.book-stage.hover-right .right-hint,
+.book-stage.hover-left .left-hint {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 중앙 제본선(책등) 음영 */
+.book-spine-shadow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateZ(45px);
+  z-index: 30;
+  width: 34px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(120, 25, 75, 0) 0%,
+    rgba(120, 25, 75, 0.13) 45%,
+    rgba(70, 10, 40, 0.2) 50%,
+    rgba(120, 25, 75, 0.13) 55%,
+    rgba(120, 25, 75, 0) 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.book-stage.is-spread .book-spine-shadow {
+  opacity: 1;
+}
+
+/* =========================================
+   책 오른쪽 세로형 페이지 전환 UI 컨트롤
+   ========================================= */
+.book-controls {
+  position: absolute;
+  top: 60%;
+  left: calc(50% + min(30.5vw, 52vh) + 14px);
+  transform: translate(16px, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
+  min-width: 104px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 3px solid #ea509a;
+  border-radius: 24px;
+  box-shadow: 0 8px 20px rgba(234, 80, 154, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+  z-index: 15;
+}
+
+.book-controls.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+}
+
+.book-page-indicator {
+  font-weight: 800;
+  font-size: 12px;
+  color: #ea509a;
+  letter-spacing: 0.04em;
+  width: 100%;
+  padding: 6px 0;
+  text-align: center;
+  border-top: 1.5px dashed rgba(234, 80, 154, 0.35);
+  border-bottom: 1.5px dashed rgba(234, 80, 154, 0.35);
+}
+
+.book-nav-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #ea509a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.book-nav-btn:hover:not(:disabled) {
+  background: #67d2ff;
+  color: #222;
+  transform: scale(1.05);
+}
+
+.book-nav-btn:disabled {
+  opacity: 0.35;
+}

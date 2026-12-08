@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SeoulArtistFair</title>
+    <!-- 1. Reset CSS -->
+    <link rel="stylesheet" href="./style/reset.css" />
+    <!-- 2. Main CSS -->
+    <link rel="stylesheet" href="./style/style.css" />
+    <!-- 3. jQuery Library -->
+    <script
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+      integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+      crossorigin="anonymous"
+    ></script>
+    <!-- 4. My JavaScript -->
+    <script src="./js/script.js" defer></script>
+  </head>
+  <body>
+    <!-- 화면 줌 & 도장 흔들림 연출용 전체 스테이지 -->
+    <div class="shake-stage">
+      <!-- -13도 기울어진 끊김 없는 무한 루프 배경 -->
+      <div class="bg-wrapper">
+        <div class="bg-track">
+          <div class="bg-tile"></div>
+          <div class="bg-tile"></div>
+        </div>
+      </div>
+      <img src="./assets/gradation.png" class="gradation" />
+
+      <!-- 핑크색 틀 뒤에 가려질 큰 스타 2개 -->
+      <div class="parallax-wrap" data-speed="7" style="z-index: 0">
+        <img src="./assets/star_p.png" class="star_p" />
+        <img src="./assets/star_b.png" class="star_b" />
+      </div>
+
+      <!-- 타이틀 & 날짜 -->
+      <img src="./assets/title.png" class="title" />
+      <img src="./assets/날짜.png" class="date" />
+
+      <!-- 패럴랙스 O: 티켓 그림자 -->
+      <div class="parallax-wrap" data-speed="12" style="z-index: 2">
+        <img src="./assets/ticket_left_back.png" class="ticket_left_back" />
+        <img src="./assets/ticket_right_back.png" class="ticket_right_back" />
+      </div>
+
+      <!-- 패럴랙스 O: 티켓 본체 & 도장 & 뜯어주세요 -->
+      <div class="parallax-wrap" data-speed="28" style="z-index: 6">
+        <img src="./assets/ticket_left_1.png" class="ticket_left" />
+
+        <!-- 오른쪽 티켓 + 스탬프 묶음 (드래그 대상) -->
+        <div class="ticket_right_box" title="드래그해서 티켓을 뜯어주세요!">
+          <img src="./assets/ticket_right.png" class="ticket_right" />
+          <img src="./assets/stamp.png" class="stamp" />
+        </div>
+
+        <img src="./assets/뜯어주세요!.png" class="tearplease" />
+      </div>
+
+      <!-- 종이꽃가루가 날릴 레이어 -->
+      <div class="confetti-layer"></div>
+
+      <!-- 핑크색 틀 위에 보이는 작은 스티커들 -->
+      <div class="parallax-wrap" data-speed="7" style="z-index: 2">
+        <img
+          src="./assets/flower_y.png"
+          class="flower_y"
+          style="top: 29%; left: 12%; width: 8vw"
+        />
+        <img
+          src="./assets/flower_y.png"
+          class="flower_y"
+          style="top: 46%; left: 87%; width: 8vw"
+        />
+        <img
+          src="./assets/star_p.png"
+          class="star_p"
+          style="
+            position: absolute;
+            top: 44%;
+            left: 96%;
+            transform: translateX(-50%) rotate(1deg);
+            width: 10vw;
+            height: auto;
+          "
+        />
+        <img
+          src="./assets/star_b.png"
+          class="star_b"
+          style="
+            position: absolute;
+            top: 26%;
+            left: 4%;
+            transform: translateX(-50%) rotate(1deg);
+            width: 10vw;
+            height: auto;
+          "
+        />
+      </div>
+
+      <!-- 테두리 프레임 -->
+      <div class="background_frame"></div>
+      <div
+        class="background_frame"
+        style="border: 7px solid #67d2ff; width: 94vw; height: 98vh"
+      ></div>
+      <div
+        class="background_frame"
+        style="border: 7px solid #fbebc3; width: 93.2vw; height: 96vh"
+      ></div>
+      <div class="pink_box_left"></div>
+      <div class="pink_box_right"></div>
+
+      <!-- 양쪽 세로 메타 텍스트 -->
+      <img src="./assets/meta_left.png" class="meta_left" />
+      <img src="./assets/meta_right.png" class="meta_right" />
+
+      <!-- 가장 바깥쪽 꽃 2개 -->
+      <div class="parallax-wrap" data-speed="7" style="z-index: 10">
+        <img
+          src="./assets/flower_y.png"
+          class="flower_y"
+          style="top: -1%; left: 1%"
+        />
+        <img
+          src="./assets/flower_y.png"
+          class="flower_y"
+          style="top: 80%; left: 99%"
+        />
+      </div>
+
+      <!-- =========================================
+           3D 안내서(브로슈어) 스테이지
+           ========================================= -->
+      <div class="book-wrapper" id="bookWrapper">
+        <div class="book-stage" id="bookStage">
+          <!-- 바닥 오른쪽 고정 면: Page 4 (page34.png 오른쪽 절반) -->
+          <div class="book-base-right">
+            <div class="page-shade"></div>
+          </div>
+
+          <!-- 두 번째 종이 장 (Sheet 2): 앞면 = Page 2 / 뒷면 = Page 3 -->
+          <div class="book-sheet sheet-inner" id="sheetInner">
+            <div class="sheet-face sheet-front page-2">
+              <div class="page-curl-hint right-hint"></div>
+              <div class="page-shade"></div>
+            </div>
+            <div class="sheet-face sheet-back page-3">
+              <div class="page-curl-hint left-hint"></div>
+              <div class="page-shade"></div>
+            </div>
+          </div>
+
+          <!-- 첫 번째 종이 장 (Sheet 1): 앞면 = 표지(cover.png) / 뒷면 = Page 1 -->
+          <div class="book-sheet sheet-cover" id="sheetCover">
+            <div class="sheet-face sheet-front cover-front">
+              <div class="page-curl-hint right-hint"></div>
+              <div class="page-shade"></div>
+            </div>
+            <div class="sheet-face sheet-back page-1">
+              <div class="page-curl-hint left-hint"></div>
+              <div class="page-shade"></div>
+            </div>
+          </div>
+
+          <!-- 중앙 제본선(책등) 음영 -->
+          <div class="book-spine-shadow" id="bookSpineShadow"></div>
+        </div>
+
+        <!-- 페이지 이동 컨트롤 바 -->
+        <div class="book-controls" id="bookControls">
+          <button type="button" class="book-nav-btn" id="btnPrevPage">
+            ◀ COVER
+          </button>
+          <span class="book-page-indicator" id="pageIndicator">PAGE 1 - 2</span>
+          <button type="button" class="book-nav-btn" id="btnNextPage">
+            PAGE 3-4 ▶
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 커스텀 마우스 포인터 -->
+    <img src="./assets/pointer.png" class="custom-cursor" alt="" />
+  </body>
+</html>
