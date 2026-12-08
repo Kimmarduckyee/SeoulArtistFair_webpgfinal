@@ -337,7 +337,7 @@ body {
 }
 
 /* =========================================
-   3D 안내서(브로슈어) & 책 사이즈 정렬 종이 넘김
+   3D 안내서(브로슈어) & 꽉 차는 페이지 정렬
    ========================================= */
 .book-wrapper {
   position: absolute;
@@ -347,7 +347,6 @@ body {
   perspective: 2600px;
 }
 
-/* 상단 Seoul Artist Fair 타이틀을 가리지 않도록 아래로 내리고 우측 UI 공간 확보 */
 .book-stage {
   position: absolute;
   top: 60%;
@@ -372,7 +371,7 @@ body {
     opacity 0.35s ease;
 }
 
-/* 오른쪽 바닥 면 (Page 4) */
+/* 오른쪽 바닥 면 (Page 4) - 정지 시 모든 시트 Z=0px 통일 */
 .book-base-right {
   position: absolute;
   top: 0;
@@ -382,8 +381,8 @@ body {
   z-index: 1;
   transform: translateZ(0px);
   background-image: url("../assets/page34.png");
-  background-size: 200% 100%;
-  background-position: 100% 50%;
+  background-size: 203% 102%;
+  background-position: 98.54% 0%;
   background-repeat: no-repeat;
   border-radius: 0 12px 12px 0;
   box-shadow: 0 18px 38px rgba(130, 26, 82, 0.25);
@@ -391,7 +390,7 @@ body {
   pointer-events: none;
 }
 
-/* 회전하는 개별 종이 장(Leaf) - 책등(left: 50%) 기준 회전 */
+/* 회전하는 개별 종이 장(Leaf) */
 .book-sheet {
   position: absolute;
   top: 0;
@@ -406,7 +405,7 @@ body {
 
 .sheet-cover {
   z-index: 10;
-  transform: translateZ(20px) rotateY(0deg);
+  transform: translateZ(0px) rotateY(0deg);
 }
 
 .sheet-inner {
@@ -440,29 +439,29 @@ body {
   box-shadow: -8px 18px 38px rgba(130, 26, 82, 0.22);
 }
 
-/* 각 페이지 이미지 매핑 */
+/* cover.png 및 1~4페이지 외곽 흰 선 제거 & 책등 중앙선 정밀 정렬 */
 .cover-front {
   background-image: url("../assets/cover.png");
-  background-size: 100.6% 100.6%;
+  background-size: 101.6% 102%;
   background-position: 50% 50%;
 }
 
 .page-1 {
   background-image: url("../assets/page12.png");
-  background-size: 200% 100%;
-  background-position: 0% 50%;
+  background-size: 203% 102%;
+  background-position: 1.46% 0%;
 }
 
 .page-2 {
   background-image: url("../assets/page12.png");
-  background-size: 200% 100%;
-  background-position: 100% 50%;
+  background-size: 203% 102%;
+  background-position: 98.54% 0%;
 }
 
 .page-3 {
   background-image: url("../assets/page34.png");
-  background-size: 200% 100%;
-  background-position: 0% 50%;
+  background-size: 203% 102%;
+  background-position: 1.46% 0%;
 }
 
 /* 종이 휘어짐 입체 명암 레이어 */
@@ -529,7 +528,7 @@ body {
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translateX(-50%) translateZ(45px);
+  transform: translateX(-50%) translateZ(1px);
   z-index: 30;
   width: 34px;
   height: 100%;
