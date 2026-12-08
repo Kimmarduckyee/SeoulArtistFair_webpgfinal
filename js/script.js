@@ -326,8 +326,6 @@ $(document).ready(function () {
   const $bookStage = $("#bookStage");
   const $sheetCover = $("#sheetCover");
   const $sheetInner = $("#sheetInner");
-  const $page1Face = $(".page-1");
-  const $page2Face = $(".page-2");
   const $bookControls = $("#bookControls");
   const $btnPrev = $("#btnPrevPage");
   const $btnNext = $("#btnNextPage");
@@ -345,13 +343,13 @@ $(document).ready(function () {
   let coverAngle = 0; // 0deg(닫힘) ~ -180deg(열림)
   let innerAngle = 0; // 0deg(2p) ~ -180deg(3p)
 
-  // 표지 장(Sheet 1) 각도 + Z깊이 + 책 중앙 X위치 제어
+  // 표지 장(Sheet 1) 각도 제어 (정지 시 Z=0px로 모든 페이지 크기·높이 통일)
   function setCoverAngle(deg, smooth = false) {
     coverAngle = Math.max(-180, Math.min(0, deg));
-    const progress = Math.abs(coverAngle) / 180; // 0(닫힘) -> 1(펼침)
+    const progress = Math.abs(coverAngle) / 180;
     const midPeak = Math.sin(progress * Math.PI);
-    const stageTx = -75 + 25 * progress; // 닫힘(-75%) <-> 펼침(-50%)
-    const zDepth = 12 + midPeak * 28; // 회전 중 40px까지 공중 부양
+    const stageTx = -75 + 25 * progress;
+    const zDepth = midPeak * 28;
 
     if (smooth) {
       $sheetCover.addClass("smooth-turn");
@@ -363,13 +361,13 @@ $(document).ready(function () {
 
     $bookStage.css("--book-tx", `${stageTx.toFixed(2)}%`);
     $sheetCover.css({
+      visibility: "visible",
       "z-index": 20,
       transform: `translateZ(${zDepth.toFixed(2)}px) rotateY(${coverAngle}deg)`,
       "--fold-shadow": midPeak.toFixed(3),
       "--fold-light": midPeak.toFixed(3),
     });
 
-    // 아래에 있는 내지 장은 0px에 고정
     $sheetInner.css({
       "z-index": 5,
       transform: "translateZ(0px) rotateY(0deg)",
@@ -382,12 +380,12 @@ $(document).ready(function () {
     }
   }
 
-  // 내지 장(Sheet 2: Page 2 <-> Page 3) 각도 + Z깊이 제어
+  // 내지 장(Sheet 2: Page 2 <-> Page 3) 각도 제어 (정지 시 Z=0px로 좌우 페이지 높이 100% 일치)
   function setInnerAngle(deg, smooth = false) {
     innerAngle = Math.max(-180, Math.min(0, deg));
     const progress = Math.abs(innerAngle) / 180;
     const midPeak = Math.sin(progress * Math.PI);
-    const zDepth = 18 + midPeak * 28; // 항상 표지(0px)보다 훨씬 위에 위치!
+    const zDepth = midPeak * 28;
 
     if (smooth) {
       $sheetInner.addClass("smooth-turn");
@@ -395,13 +393,13 @@ $(document).ready(function () {
       $sheetInner.removeClass("smooth-turn");
     }
 
-    // 표지는 왼쪽 바닥(Z=0px, z-index=5)으로 내리고 내지를 최상단(z-index=25)으로 올림
     $sheetCover.css({
       "z-index": 5,
       transform: "translateZ(0px) rotateY(-180deg)",
     });
 
     $sheetInner.css({
+      visibility: "visible",
       "z-index": 25,
       transform: `translateZ(${zDepth.toFixed(2)}px) rotateY(${innerAngle}deg)`,
       "--fold-shadow": midPeak.toFixed(3),
@@ -409,7 +407,7 @@ $(document).ready(function () {
     });
   }
 
-  // 하단/우측 컨트롤 바 문구 및 버튼 활성화 동기화
+  // 우측 컨트롤 바 문구 및 버튼 활성화 동기화
   function updateBookControls(state) {
     if (state === 0) {
       $pageIndicator.text("COVER");
@@ -437,37 +435,30 @@ $(document).ready(function () {
     updateBookControls(targetState);
 
     if (targetState === 0) {
-      // COVER로 닫기
-      $page1Face.css("visibility", "visible");
+      $sheetCover.css("visibility", "visible");
       setCoverAngle(0, true);
 
-      // 표지가 완전히 닫힌 뒤 뒷면 Page 2 숨김
       hideTimer = setTimeout(() => {
         if (currentState === 0 && !activeDragSheet) {
-          $page2Face.css("visibility", "hidden");
+          $sheetInner.css("visibility", "hidden");
         }
       }, 1020);
     } else if (targetState === 1) {
-      // PAGE 1-2 펼침
-      $page1Face.css("visibility", "visible");
-      $page2Face.css("visibility", "visible");
+      $sheetCover.css("visibility", "visible");
+      $sheetInner.css("visibility", "visible");
 
       if (Math.abs(innerAngle) > 1) {
-        // PAGE 3-4에서 돌아오는 경우: 내지(3p -> 2p)를 오른쪽으로 넘김
         setInnerAngle(0, true);
       } else {
-        // COVER에서 열리는 경우: 표지를 왼쪽으로 넘김
         setCoverAngle(-180, true);
       }
     } else if (targetState === 2) {
-      // PAGE 3-4 펼침
-      $page2Face.css("visibility", "visible");
+      $sheetInner.css("visibility", "visible");
       setInnerAngle(-180, true);
 
-      // Page 3가 왼쪽에 완전히 안착한 뒤 아래 깔린 Page 1을 숨겨 겹침 원천 차단
       hideTimer = setTimeout(() => {
         if (currentState === 2 && !activeDragSheet) {
-          $page1Face.css("visibility", "hidden");
+          $sheetCover.css("visibility", "hidden");
         }
       }, 1020);
     }
@@ -475,13 +466,13 @@ $(document).ready(function () {
 
   // 초기 등장 시퀀스
   function startBookEntranceSequence() {
-    $page1Face.css("visibility", "visible");
-    $page2Face.css("visibility", "hidden");
     $sheetCover.css({
+      visibility: "visible",
       "z-index": 20,
-      transform: "translateZ(20px) rotateY(0deg)",
+      transform: "translateZ(0px) rotateY(0deg)",
     });
     $sheetInner.css({
+      visibility: "hidden",
       "z-index": 5,
       transform: "translateZ(0px) rotateY(0deg)",
     });
@@ -524,7 +515,7 @@ $(document).ready(function () {
   });
 
   // =========================================
-  // 7. 책 스테이지 좌/우 영역 기반 드래그 & 클릭 넘김 (어느 방향이든 100% 작동)
+  // 7. 책 스테이지 좌/우 영역 기반 드래그 & 클릭 넘김
   // =========================================
   $bookStage.on("mousemove", function (e) {
     if (!bookReady || activeDragSheet) return;
@@ -557,26 +548,21 @@ $(document).ready(function () {
     const rect = this.getBoundingClientRect();
     const isRightHalf = point.clientX >= rect.left + rect.width / 2;
 
-    // 현재 상태와 클릭/드래그한 반쪽(좌/우)에 따라 넘길 종이 결정
     if (currentState === 0) {
-      // COVER 상태: 표지를 열어 PAGE 1-2로
       activeDragSheet = "cover";
-      $page2Face.css("visibility", "visible");
+      $sheetInner.css("visibility", "visible");
     } else if (currentState === 1) {
       if (isRightHalf) {
-        // PAGE 1-2 오른쪽 클릭/드래그 -> PAGE 3-4로
         activeDragSheet = "inner";
       } else {
-        // PAGE 1-2 왼쪽 클릭/드래그 -> COVER로 덮기
         activeDragSheet = "cover";
       }
     } else if (currentState === 2) {
-      // PAGE 3-4: 왼쪽 클릭/드래그 -> PAGE 1-2로 복귀
       if (!isRightHalf) {
         activeDragSheet = "inner";
-        $page1Face.css("visibility", "visible");
+        $sheetCover.css("visibility", "visible");
       } else {
-        return; // 마지막 페이지(4p) 오른쪽은 더 이상 뒤 페이지 없음
+        return;
       }
     }
 
@@ -598,21 +584,17 @@ $(document).ready(function () {
 
     if (activeDragSheet === "cover") {
       if (currentState === 0) {
-        // COVER -> PAGE 1-2 (오른쪽에서 왼쪽으로 드래그)
         const ratio = Math.max(0, Math.min(1, -dx / (pageWidth * 1.1)));
         setCoverAngle(-180 * ratio, false);
       } else if (currentState === 1) {
-        // PAGE 1-2 -> COVER (왼쪽에서 오른쪽으로 드래그)
         const ratio = Math.max(0, Math.min(1, dx / (pageWidth * 1.1)));
         setCoverAngle(-180 + 180 * ratio, false);
       }
     } else if (activeDragSheet === "inner") {
       if (currentState === 1) {
-        // PAGE 1-2 -> PAGE 3-4 (오른쪽에서 왼쪽으로 드래그)
         const ratio = Math.max(0, Math.min(1, -dx / (pageWidth * 1.1)));
         setInnerAngle(-180 * ratio, false);
       } else if (currentState === 2) {
-        // PAGE 3-4 -> PAGE 1-2 (왼쪽에서 오른쪽으로 드래그)
         const ratio = Math.max(0, Math.min(1, dx / (pageWidth * 1.1)));
         setInnerAngle(-180 + 180 * ratio, false);
       }
