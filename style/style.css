@@ -300,8 +300,8 @@ body {
 .star_b {
   position: absolute;
   z-index: 1;
-  top: 41%;
-  left: 92.5%;
+  top: 39.5%;
+  left: 92%;
   transform: translateX(-50%) rotate(1deg);
   width: 15vw;
   height: auto;
