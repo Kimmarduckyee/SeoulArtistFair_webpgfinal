@@ -107,9 +107,9 @@ body {
 .date {
   position: absolute;
   z-index: 11;
-  top: 71%;
+  top: 72%;
   left: 49%;
-  transform: translateX(-50%) translateY(var(--date-ty, 0vh));
+  transform: translateX(-50%) translateY(var(--date-ty, 0vh)) rotate(2deg);
   width: 100vw;
   height: auto;
   pointer-events: none;
