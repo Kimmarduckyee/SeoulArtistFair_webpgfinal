@@ -354,7 +354,7 @@ body {
   position: absolute;
   top: 60%;
   left: 50%;
-  width: min(61vw, 104vh);
+  width: min(68.5vw, 116.8vh);
   aspect-ratio: 16 / 9;
   transform: translate3d(var(--book-tx, -75%), var(--book-ty, 115vh), 0);
   transform-style: preserve-3d;
@@ -555,20 +555,23 @@ body {
 /* =========================================
    책 오른쪽 세로형 페이지 전환 UI 컨트롤
    ========================================= */
+/* =========================================
+   책 오른쪽 세로형 페이지 전환 UI 컨트롤
+   ========================================= */
 .book-controls {
   position: absolute;
-  top: 60%;
-  left: calc(50% + min(30.5vw, 52vh) + 14px);
+  top: 63%;
+  left: calc(50% + min(34.25vw, 58.4vh) + 8px);
   transform: translate(16px, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 14px 10px;
-  min-width: 104px;
+  gap: 9px;
+  padding: 12px 7px;
+  min-width: 90px;
   background: rgba(255, 255, 255, 0.94);
   border: 3px solid #ea509a;
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: 0 8px 20px rgba(234, 80, 154, 0.28);
   opacity: 0;
   pointer-events: none;
@@ -577,7 +580,6 @@ body {
     transform 0.45s ease;
   z-index: 15;
 }
-
 .book-controls.visible {
   opacity: 1;
   pointer-events: auto;
