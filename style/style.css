@@ -156,10 +156,10 @@ body {
 .meta_right {
   position: absolute;
   z-index: 1;
-  top: 5%;
+  top: 2%;
   left: 96.7%;
   transform: translateX(-50%);
-  width: 1vw;
+  width: 0.9vw;
   height: auto;
   pointer-events: none;
 }
@@ -282,7 +282,7 @@ body {
 }
 
 /* =========================================
-   스티커 및 커스텀 포인터
+   스티커 및 커스텀 포인터 (오른쪽 스티커 15% 상향)
    ========================================= */
 .star_p {
   position: absolute;
@@ -297,7 +297,7 @@ body {
 .star_b {
   position: absolute;
   z-index: 1;
-  top: 56%;
+  top: 41%;
   left: 92.5%;
   transform: translateX(-50%) rotate(1deg);
   width: 15vw;
@@ -307,7 +307,7 @@ body {
 .flower_y {
   position: absolute;
   z-index: 10;
-  top: 60%;
+  top: 45%;
   left: 92.5%;
   transform: translateX(-50%) rotate(1deg);
   width: 10vw;
@@ -330,7 +330,7 @@ body {
   position: absolute;
   z-index: 0;
   top: 17%;
-  left: 46%;
+  left: 47%;
   transform: translateX(-50%);
   width: 100vw;
   height: auto;
